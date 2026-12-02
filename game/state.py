@@ -653,7 +653,7 @@ class GameState(ReprMixin):
                 pairs.append((player, [s for s in slots if s["userId"]==player["id"]][0]))
             return [Player(raw_player=p[0], raw_slots=p[1]) for p in pairs]
         except:
-            return None
+            return []
         
     @property
     def currentPlayer(self) -> Optional[Player]:

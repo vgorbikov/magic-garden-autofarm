@@ -14,9 +14,13 @@ class ShopItemsDirecrtive(BotDirective):
             if not self.is_working.is_set():
                 break 
             print('[/item_shoping] directive running...')
+            await asyncio.sleep(60)
+            current_player =  self.game_state.currentPlayer
+            if current_player is None:
+                continue
             for target in self.config.directives.shop_items.targets:
-                target_item_in_player_inventory_filter = [i for i in self.game_state.currentPlayer.inventory if i.itemUName==target.item and hasattr(i, "quantity")]
-                target_item_in_player_storages_filter = [i for s in self.game_state.currentPlayer.storages for i in s.items if i.itemUName==target.item and hasattr(i, "quantity")]
+                target_item_in_player_inventory_filter = [i for i in current_player.inventory if i.itemUName==target.item and hasattr(i, "quantity")]
+                target_item_in_player_storages_filter = [i for s in current_player.storages for i in s.items if i.itemUName==target.item and hasattr(i, "quantity")]
                 await asyncio.sleep(0.1)
                 total_count = sum([i.quantity for i in target_item_in_player_inventory_filter] + [i.quantity for i in target_item_in_player_storages_filter])
                 await asyncio.sleep(0.1)
@@ -55,7 +59,6 @@ class ShopItemsDirecrtive(BotDirective):
                         print(f'[/item_shoping]\t[{i}] Fail buy {target_item.currentUserStock} {target_item.itemUName.value}: {result.code}')
                         await asyncio.sleep(0.2)
                 await asyncio.sleep(0.5)
-            await asyncio.sleep(60)
 
 
     def ok(self) -> Tuple[bool, Optional[str]]:

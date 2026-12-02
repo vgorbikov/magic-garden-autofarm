@@ -25,7 +25,7 @@ class GhostSession():
     async def __session(self):
         async with async_playwright() as playwright:
             self.__browser = await playwright.chromium.launch(
-                headless=False, 
+                headless=True, 
                 args=[
                     "--enable-gpu",
                     "--ignore-gpu-blocklist",

@@ -13,15 +13,12 @@ bot:
         - shop: rain
           item: Clover
           item_limit: 1000
-        - shop: spooky
-          item: SpookyEgg
-          item_limit: 10
         - shop: tool
           item: PlanterPot
           item_limit: 10000
-        # - shop: tool 
-        #   item: WateringCan 
-        #   item_limit: 198
+        - shop: tool 
+          item: WateringCan 
+          item_limit: 195
         - shop: snow
           item: Snowdrop
           item_limit: 300
@@ -31,14 +28,11 @@ bot:
         - shop: egg
           item: UncommonEgg
           item_limit: 1000
-        - shop: snow 
-          item: ChilledPotion
-          item_limit: 200
         - shop: dawn 
           item: DawnCelestial
-          item_limit: 3
-        - shop: thunder
-          item: ThunderCelestial
+          item_limit: 5
+        - shop: amber
+          item: MoonCelestial
           item_limit: 1
         - shop: amber 
           item: Emberbloom
@@ -46,27 +40,21 @@ bot:
         - shop: egg
           item: MythicalEgg
           item_limit: 3
-        - shop: seed 
-          item: Pumpkin
-          item_limit: 30
-        - shop: spooky
-          item: DeadlyNightshade
-          item_limit: 8
+        - shop: decor
+          item: StonePedestal
+          item_limit: 20
     weather_pet_teams_rotation:
       status: on
       weather_teams:
-        rain:
-          team_name: Универ патруль
-        snow:
-          team_name: Снежный патруль
+        rain: null
+        snow: null
         thunder:
           team_name: Грозовой патруль
-        amber:
-          team_name: Универ патруль
+        amber: null
         dawn:
           team_name: Даун патруль
         default_team:
-          team_name: Размерчик
+          team_name: Радуга/Золото
     feeding_active_pets:
       status: on
       pet_priority_diet:
@@ -84,6 +72,8 @@ bot:
           diet: [Banana]
         - pet: Stoat 
           diet: [Pepper]
+        - pet: Horse 
+          diet: [Squash]
     dust_farming:
       status: off
       eggs_to_use: [CommonEgg]
